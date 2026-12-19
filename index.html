@@ -46,7 +46,6 @@
             color: #2d3748;
             -webkit-tap-highlight-color: transparent;
         }
-        /* 自訂平滑過渡與微動畫 */
         .task-card {
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
@@ -56,19 +55,14 @@
         .checkbox-custom {
             transition: all 0.2s ease;
         }
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(10px);
-        }
-        /* 進度條條紋動畫 */
-        @keyframes shimmer {
-            0% { background-position: -200% 0; }
-            100% { background-position: 200% 0; }
-        }
         .progress-shimmer {
             background: linear-gradient(90deg, #d4a373 0%, #e6c29c 50%, #d4a373 100%);
             background-size: 200% 100%;
             animation: shimmer 3s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
         }
     </style>
 </head>
@@ -76,7 +70,6 @@
 
     <!-- 頂部導覽與香水基金主視覺 -->
     <header class="bg-gradient-to-br from-emerald-100 via-sage-100 to-amber-100 text-stone-800 shadow-lg rounded-b-3xl overflow-hidden relative">
-        <!-- 裝飾背景圓 -->
         <div class="absolute -top-20 -right-20 w-64 h-64 bg-amber-300 rounded-full opacity-25 blur-3xl pointer-events-none"></div>
         <div class="absolute -bottom-10 -left-10 w-48 h-48 bg-emerald-300 rounded-full opacity-25 blur-2xl pointer-events-none"></div>
 
@@ -85,8 +78,11 @@
                 <div>
                     <p class="text-sage-600 text-xs tracking-widest uppercase font-serif">Scent & Health Bank</p>
                     <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1 text-stone-800">香氛健康存摺</h1>
+                    <p id="syncStatusText" class="text-[11px] text-stone-600 mt-1 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-stone-400 inline-block"></span> 雲端同步準備中...
+                    </p>
                 </div>
-                <button onclick="openSettingsModal()" class="p-2.5 bg-white/70 hover:bg-white rounded-full transition text-stone-700 shadow-sm" title="設定目標香水與匯率">
+                <button onclick="openSettingsModal()" class="p-2.5 bg-white/70 hover:bg-white rounded-full transition text-stone-700 shadow-sm" title="設定目標香水與跨裝置同步金鑰">
                     <i class="fa-solid fa-sliders text-lg"></i>
                 </button>
             </div>
@@ -173,12 +169,8 @@
 
         <!-- 今日任務視圖 -->
         <div id="viewToday">
-            <!-- 任務分類列表 (由 JS 動態渲染) -->
-            <div id="tasksContainer" class="space-y-6">
-                <!-- JS 會在這裡插入任務 -->
-            </div>
+            <div id="tasksContainer" class="space-y-6"></div>
 
-            <!-- 結算與重設按鈕 -->
             <div class="mt-8 bg-stone-100 rounded-2xl p-5 text-center border border-stone-200/60">
                 <p class="text-sm text-stone-600 mb-3">
                     每天勾選的項目會自動儲存並寫入歷史行事曆。<br class="sm:hidden">如果是新的一天，系統會自動為你保留總點數並重設每日勾選！
@@ -194,7 +186,6 @@
         <!-- 歷史紀錄（行事曆）視圖 -->
         <div id="viewHistory" class="hidden space-y-5">
             <div class="bg-white rounded-3xl p-5 shadow-sm border border-stone-100">
-                <!-- 月份切換標題 -->
                 <div class="flex items-center justify-between mb-5">
                     <button onclick="changeCalendarMonth(-1)" class="w-9 h-9 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-600 transition">
                         <i class="fa-solid fa-chevron-left"></i>
@@ -205,33 +196,29 @@
                     </button>
                 </div>
 
-                <!-- 星期標題 -->
                 <div class="grid grid-cols-7 text-center text-xs font-medium text-stone-400 mb-2">
                     <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
                 </div>
 
-                <!-- 行事曆格子 (由 JS 動態渲染) -->
                 <div id="calendarGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
 
-                <!-- 圖例說明 -->
                 <div class="mt-4 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-center gap-4 text-xs text-stone-500">
                     <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> 有累積點數</span>
                     <span class="flex items-center gap-1.5"><i class="fa-solid fa-person-running text-emerald-500"></i> 當日有做運動</span>
                 </div>
             </div>
 
-            <!-- 選定日期的詳細紀錄卡片 -->
             <div id="selectedDateDetail" class="bg-white rounded-3xl p-5 shadow-sm border border-stone-100">
                 <p class="text-sm text-stone-400 text-center py-4">點擊上方行事曆中的日期，即可查看當天詳細完成項目與點數！</p>
             </div>
         </div>
     </main>
 
-    <!-- 設定 Modal (隱藏) -->
+    <!-- 設定 Modal -->
     <div id="settingsModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl transform transition-all">
             <div class="flex justify-between items-center mb-5">
-                <h3 class="text-xl font-bold text-stone-800">香水基金設定</h3>
+                <h3 class="text-xl font-bold text-stone-800">香水基金與同步設定</h3>
                 <button onclick="closeSettingsModal()" class="text-stone-400 hover:text-stone-600 w-8 h-8 flex items-center justify-center rounded-full hover:bg-stone-100">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
@@ -247,6 +234,17 @@
                     <input type="number" id="inputTargetMoney" min="100" step="100" class="w-full border border-stone-300 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500">
                     <p class="text-xs text-stone-400 mt-1.5"><i class="fa-solid fa-circle-info mr-1"></i>已固定為 1 點 = NT$ 1，直接對應你的香水基金。</p>
                 </div>
+
+                <div class="pt-3 border-t border-stone-100">
+                    <label class="block text-sm font-medium text-stone-700 mb-1">
+                        <i class="fa-solid fa-cloud-arrow-up text-emerald-600 mr-1"></i>跨裝置同步金鑰 (Sync Key)
+                    </label>
+                    <input type="text" id="inputSyncKey" class="w-full border border-stone-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500" placeholder="例如：my-scent-2026-secret">
+                    <p class="text-xs text-stone-500 mt-1.5 leading-relaxed">
+                        匿名登入會讓電腦與手機拿到不同的帳號。在兩台裝置輸入<strong>完全相同的金鑰</strong>並儲存，即可同步同一份紀錄。
+                    </p>
+                </div>
+
                 <div class="pt-2 border-t border-stone-100">
                     <p class="text-xs text-stone-400 mb-2">危險區域</p>
                     <button onclick="resetAllData()" class="text-xs text-red-500 hover:text-red-700 font-medium underline">
@@ -262,7 +260,7 @@
         </div>
     </div>
 
-    <!-- 兌換香水 Modal (隱藏) -->
+    <!-- 兌換香水 Modal -->
     <div id="redeemModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl text-center">
             <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
@@ -280,7 +278,7 @@
         </div>
     </div>
 
-    <!-- 編輯任務 Modal (隱藏) -->
+    <!-- 編輯任務 Modal -->
     <div id="editTasksModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4">
         <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
             <div class="flex justify-between items-center p-5 border-b border-stone-100 shrink-0">
@@ -293,9 +291,7 @@
                 </button>
             </div>
 
-            <div id="editTasksList" class="p-5 overflow-y-auto space-y-6 flex-1 bg-stone-50/50">
-                <!-- 由 JS 動態渲染編輯表單 -->
-            </div>
+            <div id="editTasksList" class="p-5 overflow-y-auto space-y-6 flex-1 bg-stone-50/50"></div>
 
             <div class="p-4 border-t border-stone-100 bg-white flex flex-wrap justify-between items-center gap-3 shrink-0">
                 <button onclick="restoreDefaultTasks()" class="text-xs text-stone-500 hover:text-red-500 underline font-medium">
@@ -321,7 +317,6 @@
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // 初始化雲端環境（已替換為你的專屬 Firebase 設定）
         const appId = 'my-scent-bank';
         const firebaseConfig = {
             apiKey: "AIzaSyAuBqO8xc2YKGoZN7l6VejnGwciHbH8c14",
@@ -331,13 +326,62 @@
             messagingSenderId: "335668831586",
             appId: "1:335668831586:web:12d0388dbfa22e81df783b"
         };
+
         let db = null;
         let auth = null;
         let currentUser = null;
+        let unsubscribeSnapshot = null;
+        let isApplyingRemote = false;
+
+        function getSharedDocRef() {
+            const syncKey = (window.getSyncKey?.() || '').trim();
+            if (!syncKey) return null;
+            // 將金鑰轉為安全的 Firestore 文件 ID
+            const safeKey = encodeURIComponent(syncKey).replace(/%/g, '_');
+            return doc(db, 'artifacts', appId, 'shared_banks', safeKey);
+        }
+
+        function setSyncStatus(text, colorClass = 'bg-stone-400') {
+            const el = document.getElementById('syncStatusText');
+            if (!el) return;
+            el.innerHTML = `<span class="w-2 h-2 rounded-full ${colorClass} inline-block"></span> ${text}`;
+        }
+
+        async function bindCloudListener() {
+            if (!db || !currentUser) return;
+            if (unsubscribeSnapshot) {
+                unsubscribeSnapshot();
+                unsubscribeSnapshot = null;
+            }
+
+            const docRef = getSharedDocRef();
+            if (!docRef) {
+                setSyncStatus('尚未設定同步金鑰（目前僅本機儲存，點右上角設定）', 'bg-amber-500');
+                return;
+            }
+
+            setSyncStatus('雲端同步中...', 'bg-emerald-500');
+            unsubscribeSnapshot = onSnapshot(docRef, (snapshot) => {
+                if (snapshot.exists()) {
+                    const cloudData = snapshot.data();
+                    isApplyingRemote = true;
+                    window.applyCloudData?.(cloudData);
+                    isApplyingRemote = false;
+                    setSyncStatus('已與雲端同步（跨裝置共用）', 'bg-emerald-500');
+                } else {
+                    // 若雲端尚無此金鑰文件，將目前本機資料上傳建立
+                    window.saveToCloud?.(window.getCurrentAppPayload?.());
+                    setSyncStatus('已建立雲端同步空間', 'bg-emerald-500');
+                }
+            }, (err) => {
+                console.error('雲端監聽發生錯誤:', err);
+                setSyncStatus('雲端連線失敗（請檢查 Firestore 規則）', 'bg-red-500');
+            });
+        }
 
         async function initCloud() {
             if (!firebaseConfig) {
-                console.warn('未偵測到雲端設定，將使用本機模式');
+                setSyncStatus('本機模式', 'bg-stone-400');
                 return;
             }
             try {
@@ -353,43 +397,36 @@
                     currentUser = cred.user;
                 }
 
-                if (currentUser) {
-                    const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'scentHealthData', 'main');
-                    onSnapshot(docRef, (snapshot) => {
-                        if (snapshot.exists()) {
-                            const cloudData = snapshot.data();
-                            if (window.applyCloudData) {
-                                window.applyCloudData(cloudData);
-                            }
-                        } else if (window.saveToCloud) {
-                            window.saveToCloud();
-                        }
-                    }, (err) => {
-                        console.error('雲端監聽發生錯誤:', err);
-                    });
-                }
+                await bindCloudListener();
             } catch (err) {
                 console.error('雲端連線失敗:', err);
+                setSyncStatus('雲端驗證失敗（改用本機快取）', 'bg-red-500');
             }
         }
 
         window.saveToCloud = async function(data) {
-            if (!db || !currentUser) return;
+            if (isApplyingRemote || !db || !currentUser) return;
+            const docRef = getSharedDocRef();
+            if (!docRef) return;
             try {
                 const payload = data || window.getCurrentAppPayload?.();
                 if (!payload) return;
-                const docRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'scentHealthData', 'main');
-                await setDoc(docRef, payload);
+                await setDoc(docRef, payload, { merge: true });
+                setSyncStatus('已同步至雲端', 'bg-emerald-500');
             } catch (err) {
                 console.error('雲端儲存失敗:', err);
+                setSyncStatus('雲端寫入失敗', 'bg-red-500');
             }
+        };
+
+        window.reconnectCloudSync = async function() {
+            await bindCloudListener();
         };
 
         window.initCloud = initCloud;
     </script>
 
     <script>
-        // 預設針對三大問題設計的每日目標（已依難度提高點數，1點=1元）
         const defaultTaskCategories = [
             {
                 id: 'sleep',
@@ -436,13 +473,10 @@
             }
         ];
 
-        // 實際使用的任務清單（會從存檔讀取自訂內容，若無則使用預設值）
         let taskCategories = JSON.parse(JSON.stringify(defaultTaskCategories));
 
-        // 輔助函式：取得標準 YYYY-MM-DD 格式日期字串（換日時間設為早上 06:00）
         function getDateKey(dateObj = new Date()) {
             const shiftedDate = new Date(dateObj.getTime());
-            // 若在早上 06:00 之前，仍歸類為「前一天」的日期
             if (shiftedDate.getHours() < 6) {
                 shiftedDate.setDate(shiftedDate.getDate() - 1);
             }
@@ -452,23 +486,25 @@
             return `${y}-${m}-${d}`;
         }
 
-        // 應用程式狀態
         let appState = {
+            syncKey: '',
             perfumeName: 'Le Labo Santal 33 (50ml)',
             targetMoney: 6500,
-            pointValue: 1, // 固定 1 點 = 1 元台幣
+            pointValue: 1,
             totalPoints: 0,
             lastActiveDate: getDateKey(),
-            todayCompleted: [], // 存放今日完成的 task id
-            history: {} // { '2026-12-19': { points: 50, tasks: ['s1', 'e5'], hasExercise: true } }
+            todayCompleted: [],
+            history: {}
         };
 
-        // 行事曆目前顯示的年月與選取的日期
+        window.getSyncKey = function() {
+            return appState.syncKey || '';
+        };
+
         let calYear = new Date().getFullYear();
         let calMonth = new Date().getMonth();
         let selectedDateKey = getDateKey();
 
-        // 初始化載入
         function init() {
             loadState();
             checkNewDay();
@@ -481,7 +517,6 @@
             }
         }
 
-        // 提供給雲端模組讀取目前狀態
         window.getCurrentAppPayload = function() {
             return {
                 ...appState,
@@ -490,15 +525,16 @@
             };
         };
 
-        // 套用從雲端同步回來的資料
         window.applyCloudData = function(cloudData) {
             if (!cloudData) return;
-            appState = { ...appState, ...cloudData };
+            const currentKey = appState.syncKey;
+            appState = { ...appState, ...cloudData, syncKey: currentKey };
             appState.pointValue = 1;
             if (!appState.history) appState.history = {};
             if (cloudData.customCategories && Array.isArray(cloudData.customCategories)) {
                 taskCategories = cloudData.customCategories;
             }
+            localStorage.setItem('scentHealthBank_v1', JSON.stringify(appState));
             checkNewDay();
             renderTasks();
             updateDashboard();
@@ -508,16 +544,14 @@
             }
         };
 
-        // 從 localStorage 讀取資料（作為離線暫存）
         function loadState() {
             const saved = localStorage.getItem('scentHealthBank_v1');
             if (saved) {
                 try {
                     const parsed = JSON.parse(saved);
                     appState = { ...appState, ...parsed };
-                    appState.pointValue = 1; // 強制固定 1 點 = 1 元
+                    appState.pointValue = 1;
                     if (!appState.history) appState.history = {};
-                    // 若有自訂任務清單則載入
                     if (parsed.customCategories && Array.isArray(parsed.customCategories)) {
                         taskCategories = parsed.customCategories;
                     }
@@ -527,7 +561,6 @@
             }
         }
 
-        // 儲存資料至雲端與 localStorage
         function saveState() {
             appState.customCategories = taskCategories;
             localStorage.setItem('scentHealthBank_v1', JSON.stringify(appState));
@@ -536,7 +569,6 @@
             }
         }
 
-        // 編輯任務 Modal 操作
         let tempEditCategories = [];
 
         function openEditTasksModal() {
@@ -644,13 +676,13 @@
             showToast('任務清單與點數已更新！', 'fa-check', 'text-emerald-400');
         }
 
-        // 同步今日完成進度到歷史紀錄物件
         function syncTodayHistory() {
             const todayKey = getDateKey();
             let todayPts = 0;
             let hasExercise = false;
 
-            const exerciseIds = taskCategories.find(c => c.id === 'exercise').tasks.map(t => t.id);
+            const exerciseCat = taskCategories.find(c => c.id === 'exercise');
+            const exerciseIds = exerciseCat ? exerciseCat.tasks.map(t => t.id) : [];
 
             taskCategories.forEach(cat => {
                 cat.tasks.forEach(t => {
@@ -672,22 +704,19 @@
             }
         }
 
-        // 檢查是否跨日（跨日自動清空今日勾選，保留總點數）
         function checkNewDay() {
             const today = getDateKey();
-            // 相容舊版日期格式判斷
             const todayLocale = new Date().toLocaleDateString('zh-TW');
             if (appState.lastActiveDate !== today && appState.lastActiveDate !== todayLocale) {
                 appState.todayCompleted = [];
                 appState.lastActiveDate = today;
-                saveState();
+                localStorage.setItem('scentHealthBank_v1', JSON.stringify(appState));
                 showToast('早安！已為你開啟新的一天，繼續累積香水基金吧！', 'fa-sun', 'text-amber-400');
             } else {
                 appState.lastActiveDate = today;
             }
         }
 
-        // 切換分頁
         function switchTab(tab) {
             const tabToday = document.getElementById('tabToday');
             const tabHistory = document.getElementById('tabHistory');
@@ -709,7 +738,6 @@
             }
         }
 
-        // 切換行事曆月份
         function changeCalendarMonth(delta) {
             calMonth += delta;
             if (calMonth < 0) { calMonth = 11; calYear--; }
@@ -717,7 +745,6 @@
             renderCalendar();
         }
 
-        // 渲染行事曆
         function renderCalendar() {
             document.getElementById('calendarMonthTitle').innerText = `${calYear}年 ${calMonth + 1}月`;
             const grid = document.getElementById('calendarGrid');
@@ -727,14 +754,12 @@
             const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
             const todayKey = getDateKey();
 
-            // 空白補齊
             for (let i = 0; i < firstDay; i++) {
                 const emptyCell = document.createElement('div');
                 emptyCell.className = 'h-16 sm:h-20';
                 grid.appendChild(emptyCell);
             }
 
-            // 渲染每一天
             for (let d = 1; d <= daysInMonth; d++) {
                 const dateKey = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
                 const record = appState.history[dateKey];
@@ -779,7 +804,6 @@
             }
         }
 
-        // 渲染選定日期的詳細紀錄
         function renderSelectedDateDetail(dateKey) {
             const container = document.getElementById('selectedDateDetail');
             const record = appState.history[dateKey];
@@ -794,7 +818,6 @@
                 return;
             }
 
-            // 建立 task id 對應表
             const taskMap = {};
             taskCategories.forEach(cat => {
                 cat.tasks.forEach(t => {
@@ -839,7 +862,6 @@
             `;
         }
 
-        // 顯示今天日期（同步套用早上 06:00 換日邏輯）
         function renderDate() {
             const now = new Date();
             if (now.getHours() < 6) {
@@ -849,7 +871,6 @@
             document.getElementById('currentDateStr').innerText = now.toLocaleDateString('zh-TW', options);
         }
 
-        // 渲染任務卡片
         function renderTasks() {
             const container = document.getElementById('tasksContainer');
             container.innerHTML = '';
@@ -858,7 +879,6 @@
                 const section = document.createElement('section');
                 section.className = 'bg-white rounded-3xl p-5 shadow-sm border border-stone-100';
 
-                // 分類標題
                 const headerHTML = `
                     <div class="flex items-center gap-3 mb-4 pb-3 border-b border-stone-100">
                         <div class="w-11 h-11 rounded-2xl flex items-center justify-center border ${cat.colorClass}">
@@ -871,7 +891,6 @@
                     </div>
                 `;
 
-                // 任務項目列表
                 let tasksHTML = '<div class="space-y-3">';
                 cat.tasks.forEach(task => {
                     const isDone = appState.todayCompleted.includes(task.id);
@@ -883,7 +902,6 @@
                              ${isDone ? 'bg-stone-50 border-stone-200 opacity-75' : 'bg-white border-stone-200 hover:border-amber-300 hover:shadow-sm'}">
                             
                             <div class="flex items-center gap-3.5 flex-1">
-                                <!-- 自訂核取方塊 -->
                                 <div class="checkbox-custom w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0
                                     ${isDone ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-stone-300 bg-white'}">
                                     ${isDone ? '<i class="fa-solid fa-check text-xs"></i>' : ''}
@@ -897,7 +915,6 @@
                                 </div>
                             </div>
 
-                            <!-- 點數標籤 -->
                             <div class="text-right shrink-0">
                                 <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-full ${isDone ? 'bg-stone-200 text-stone-500' : cat.badgeClass}">
                                     +${task.points} pts
@@ -914,16 +931,13 @@
             });
         }
 
-        // 切換任務完成狀態
         function toggleTask(taskId, points) {
             const index = appState.todayCompleted.indexOf(taskId);
             
             if (index === -1) {
-                // 完成任務
                 appState.todayCompleted.push(taskId);
                 appState.totalPoints += points;
                 
-                // 灑花特效
                 confetti({
                     particleCount: 40,
                     spread: 60,
@@ -934,7 +948,6 @@
                 const addedMoney = points * appState.pointValue;
                 showToast(`太棒了！獲得 ${points} 點（香水基金 +NT$ ${addedMoney}）`, 'fa-sparkles', 'text-amber-300');
             } else {
-                // 取消完成
                 appState.todayCompleted.splice(index, 1);
                 appState.totalPoints = Math.max(0, appState.totalPoints - points);
             }
@@ -945,13 +958,11 @@
             updateDashboard();
         }
 
-        // 更新頂部儀表板數據
         function updateDashboard() {
             const currentMoney = appState.totalPoints * appState.pointValue;
             const remainingMoney = Math.max(0, appState.targetMoney - currentMoney);
             const progressPercent = Math.min(100, Math.round((currentMoney / appState.targetMoney) * 100));
 
-            // 計算今日獲得點數
             let todayPts = 0;
             taskCategories.forEach(cat => {
                 cat.tasks.forEach(t => {
@@ -971,14 +982,12 @@
             document.getElementById('progressBar').style.width = progressPercent + '%';
             document.getElementById('exchangeRateBadge').innerText = `1 點 = NT$ ${appState.pointValue}`;
 
-            // 若達成目標，給予特別提示
             if (currentMoney >= appState.targetMoney && appState.targetMoney > 0) {
                 document.getElementById('displayRemainingMoney').parentElement.innerHTML = 
                     `<span class="text-emerald-700 font-bold"><i class="fa-solid fa-trophy mr-1"></i> 已達標！快去買你的香水吧！</span>`;
             }
         }
 
-        // 顯示 Toast 提示
         let toastTimeout;
         function showToast(message, iconClass = 'fa-circle-check', iconColor = 'text-emerald-400') {
             const toast = document.getElementById('toast');
@@ -998,7 +1007,6 @@
             }, 2500);
         }
 
-        // 手動開啟新的一天
         function manualNewDay() {
             appState.todayCompleted = [];
             appState.lastActiveDate = getDateKey();
@@ -1008,10 +1016,10 @@
             showToast('已重設今日清單，總點數完整保留！', 'fa-sun', 'text-amber-400');
         }
 
-        // 設定 Modal 操作
         function openSettingsModal() {
             document.getElementById('inputPerfumeName').value = appState.perfumeName;
             document.getElementById('inputTargetMoney').value = appState.targetMoney;
+            document.getElementById('inputSyncKey').value = appState.syncKey || '';
             document.getElementById('settingsModal').classList.remove('hidden');
         }
 
@@ -1019,24 +1027,36 @@
             document.getElementById('settingsModal').classList.add('hidden');
         }
 
-        function saveSettings() {
+        async function saveSettings() {
             const name = document.getElementById('inputPerfumeName').value.trim();
             const target = parseInt(document.getElementById('inputTargetMoney').value, 10);
+            const newSyncKey = document.getElementById('inputSyncKey').value.trim();
+            const keyChanged = newSyncKey !== (appState.syncKey || '');
 
             if (name) appState.perfumeName = name;
             if (target >= 100) appState.targetMoney = target;
-            appState.pointValue = 1; // 確保維持 1 點 = 1 元
+            appState.pointValue = 1;
+            appState.syncKey = newSyncKey;
 
-            saveState();
+            localStorage.setItem('scentHealthBank_v1', JSON.stringify(appState));
+
+            if (keyChanged && window.reconnectCloudSync) {
+                await window.reconnectCloudSync();
+            } else if (window.saveToCloud) {
+                await window.saveToCloud(window.getCurrentAppPayload());
+            }
+
             renderTasks();
             updateDashboard();
             closeSettingsModal();
-            showToast('設定已更新！', 'fa-check', 'text-emerald-400');
+            showToast(keyChanged ? '同步金鑰已更新，正在連線雲端...' : '設定已更新！', 'fa-check', 'text-emerald-400');
         }
 
         function resetAllData() {
             localStorage.removeItem('scentHealthBank_v1');
+            const keepKey = appState.syncKey || '';
             appState = {
+                syncKey: keepKey,
                 perfumeName: 'Le Labo Santal 33 (50ml)',
                 targetMoney: 6500,
                 pointValue: 1,
@@ -1045,13 +1065,13 @@
                 todayCompleted: [],
                 history: {}
             };
+            saveState();
             renderTasks();
             updateDashboard();
             closeSettingsModal();
             showToast('所有資料已清空重置', 'fa-trash', 'text-stone-400');
         }
 
-        // 兌換香水 Modal 操作
         function openRedeemModal() {
             const currentMoney = appState.totalPoints * appState.pointValue;
             document.getElementById('inputRedeemAmount').value = currentMoney;
@@ -1090,7 +1110,6 @@
             showToast(`恭喜兌換 NT$ ${amount} 香水基金！好好享受你的新香氣！`, 'fa-gift', 'text-amber-300');
         }
 
-        // 啟動應用程式
         window.onload = init;
     </script>
 </body>
