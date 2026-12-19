@@ -89,8 +89,27 @@
 
             <!-- 基金總覽卡片 -->
             <div class="bg-white/65 backdrop-blur-md border border-white/80 rounded-2xl p-5 sm:p-6 shadow-sm">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                    <div>
+                <div class="flex flex-row items-end justify-between gap-2 sm:gap-4">
+    <div class="min-w-0">
+        <div class="flex items-baseline gap-1 sm:gap-2 flex-wrap">
+            <span class="text-xs sm:text-sm text-amber-700 font-medium">NT$</span>
+            <span id="displayCurrentMoney" class="text-3xl sm:text-5xl font-bold font-serif tracking-tight text-stone-800">0</span>
+        </div>
+        <p class="text-stone-500 text-[11px] sm:text-sm mt-0.5">/ NT$ <span id="displayTargetMoney">6500</span></p>
+    </div>
+    
+    <div class="flex items-center gap-2.5 sm:gap-4 bg-white/60 rounded-xl px-2.5 py-2 sm:px-4 sm:py-2.5 shrink-0 border border-stone-200/50">
+        <div class="text-center">
+            <p class="text-[10px] sm:text-[11px] text-stone-500 whitespace-nowrap">總累積點數</p>
+            <p class="text-sm sm:text-lg font-bold text-amber-700 whitespace-nowrap"><span id="displayTotalPoints">0</span> <span class="text-[10px] sm:text-xs font-normal">pts</span></p>
+        </div>
+        <div class="w-px h-7 sm:h-8 bg-stone-300/60"></div>
+        <div class="text-center">
+            <p class="text-[10px] sm:text-[11px] text-stone-500 whitespace-nowrap">今日進度</p>
+            <p class="text-sm sm:text-lg font-bold text-emerald-700 whitespace-nowrap"><span id="displayTodayPoints">0</span> <span class="text-[10px] sm:text-xs font-normal">pts</span></p>
+        </div>
+    </div>
+</div>
                         <p class="text-stone-600 text-sm mb-1 flex items-center gap-2">
                             <i class="fa-solid fa-spray-can-sparkles text-amber-600"></i>
                             目標香水：<span id="displayPerfumeName" class="text-stone-800 font-bold border-b border-amber-500/50 pb-0.5">Le Labo Santal 33</span>
