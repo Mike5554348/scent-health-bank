@@ -88,48 +88,29 @@
             </div>
 
             <!-- 基金總覽卡片 -->
-            <div class="bg-white/65 backdrop-blur-md border border-white/80 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="bg-white/65 backdrop-blur-md border border-white/80 rounded-2xl p-4 sm:p-6 shadow-sm">
+                <p class="text-stone-600 text-xs sm:text-sm mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-spray-can-sparkles text-amber-600"></i>
+                    目標香水：<span id="displayPerfumeName" class="text-stone-800 font-bold border-b border-amber-500/50 pb-0.5 truncate">Le Labo Santal 33</span>
+                </p>
                 <div class="flex flex-row items-end justify-between gap-2 sm:gap-4">
-    <div class="min-w-0">
-        <div class="flex items-baseline gap-1 sm:gap-2 flex-wrap">
-            <span class="text-xs sm:text-sm text-amber-700 font-medium">NT$</span>
-            <span id="displayCurrentMoney" class="text-3xl sm:text-5xl font-bold font-serif tracking-tight text-stone-800">0</span>
-        </div>
-        <p class="text-stone-500 text-[11px] sm:text-sm mt-0.5">/ NT$ <span id="displayTargetMoney">6500</span></p>
-    </div>
-    
-    <div class="flex items-center gap-2.5 sm:gap-4 bg-white/60 rounded-xl px-2.5 py-2 sm:px-4 sm:py-2.5 shrink-0 border border-stone-200/50">
-        <div class="text-center">
-            <p class="text-[10px] sm:text-[11px] text-stone-500 whitespace-nowrap">總累積點數</p>
-            <p class="text-sm sm:text-lg font-bold text-amber-700 whitespace-nowrap"><span id="displayTotalPoints">0</span> <span class="text-[10px] sm:text-xs font-normal">pts</span></p>
-        </div>
-        <div class="w-px h-7 sm:h-8 bg-stone-300/60"></div>
-        <div class="text-center">
-            <p class="text-[10px] sm:text-[11px] text-stone-500 whitespace-nowrap">今日進度</p>
-            <p class="text-sm sm:text-lg font-bold text-emerald-700 whitespace-nowrap"><span id="displayTodayPoints">0</span> <span class="text-[10px] sm:text-xs font-normal">pts</span></p>
-        </div>
-    </div>
-</div>
-                        <p class="text-stone-600 text-sm mb-1 flex items-center gap-2">
-                            <i class="fa-solid fa-spray-can-sparkles text-amber-600"></i>
-                            目標香水：<span id="displayPerfumeName" class="text-stone-800 font-bold border-b border-amber-500/50 pb-0.5">Le Labo Santal 33</span>
-                        </p>
-                        <div class="flex items-baseline gap-2 mt-2">
-                            <span class="text-sm text-amber-700 font-medium">NT$</span>
-                            <span id="displayCurrentMoney" class="text-4xl sm:text-5xl font-bold font-serif tracking-tight text-stone-800">0</span>
-                            <span class="text-stone-500 text-sm">/ NT$ <span id="displayTargetMoney">6500</span></span>
+                    <div class="min-w-0">
+                        <div class="flex items-baseline gap-1 sm:gap-2 flex-wrap">
+                            <span class="text-xs sm:text-sm text-amber-700 font-medium">NT$</span>
+                            <span id="displayCurrentMoney" class="text-3xl sm:text-5xl font-bold font-serif tracking-tight text-stone-800">0</span>
                         </div>
+                        <p class="text-stone-500 text-[11px] sm:text-sm mt-0.5">/ NT$ <span id="displayTargetMoney">6500</span></p>
                     </div>
                     
-                    <div class="flex items-center gap-4 bg-white/60 rounded-xl px-4 py-2.5 self-start sm:self-auto border border-stone-200/50">
+                    <div class="flex items-center gap-2.5 sm:gap-4 bg-white/60 rounded-xl px-2.5 py-2 sm:px-4 sm:py-2.5 shrink-0 border border-stone-200/50">
                         <div class="text-center">
-                            <p class="text-[11px] text-stone-500 uppercase">總累積點數</p>
-                            <p class="text-lg font-bold text-amber-700"><span id="displayTotalPoints">0</span> <span class="text-xs font-normal">pts</span></p>
+                            <p class="text-[10px] sm:text-[11px] text-stone-500 whitespace-nowrap">總累積點數</p>
+                            <p class="text-sm sm:text-lg font-bold text-amber-700 whitespace-nowrap"><span id="displayTotalPoints">0</span> <span class="text-[10px] sm:text-xs font-normal">pts</span></p>
                         </div>
-                        <div class="w-px h-8 bg-stone-300/60"></div>
+                        <div class="w-px h-7 sm:h-8 bg-stone-300/60"></div>
                         <div class="text-center">
-                            <p class="text-[11px] text-stone-500 uppercase">今日進度</p>
-                            <p class="text-lg font-bold text-emerald-700"><span id="displayTodayPoints">0</span> <span class="text-xs font-normal">pts</span></p>
+                            <p class="text-[10px] sm:text-[11px] text-stone-500 whitespace-nowrap">今日進度</p>
+                            <p class="text-sm sm:text-lg font-bold text-emerald-700 whitespace-nowrap"><span id="displayTodayPoints">0</span> <span class="text-[10px] sm:text-xs font-normal">pts</span></p>
                         </div>
                     </div>
                 </div>
@@ -325,9 +306,9 @@
     </div>
 
     <!-- 提示 Toast 訊息 -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-stone-900 text-white px-5 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 z-50">
-        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
-        <span id="toastMsg">已完成目標！</span>
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-stone-900 text-white px-4 sm:px-5 py-2.5 sm:py-3 rounded-full shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2 whitespace-nowrap max-w-[95vw] opacity-0 pointer-events-none transition-all duration-300 z-50">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>
+        <span id="toastMsg" class="whitespace-nowrap">已完成目標！</span>
     </div>
 
     <!-- Firebase 雲端同步模組 -->
@@ -610,20 +591,30 @@
 
                 let tasksHTML = `<div class="space-y-3 mt-3">`;
                 cat.tasks.forEach((task, taskIdx) => {
+                    const isFirst = taskIdx === 0;
+                    const isLast = taskIdx === cat.tasks.length - 1;
                     tasksHTML += `
                         <div class="p-3 rounded-xl bg-stone-50 border border-stone-200/70 space-y-2 relative">
                             <div class="flex gap-2 items-center">
+                                <div class="flex flex-col gap-0.5 shrink-0">
+                                    <button type="button" onclick="moveTempTask(${catIdx}, ${taskIdx}, -1)" ${isFirst ? 'disabled' : ''} class="w-6 h-5 flex items-center justify-center rounded bg-white border border-stone-200 text-stone-500 hover:text-stone-800 hover:bg-stone-100 disabled:opacity-30 disabled:pointer-events-none transition" title="上移">
+                                        <i class="fa-solid fa-chevron-up text-[9px]"></i>
+                                    </button>
+                                    <button type="button" onclick="moveTempTask(${catIdx}, ${taskIdx}, 1)" ${isLast ? 'disabled' : ''} class="w-6 h-5 flex items-center justify-center rounded bg-white border border-stone-200 text-stone-500 hover:text-stone-800 hover:bg-stone-100 disabled:opacity-30 disabled:pointer-events-none transition" title="下移">
+                                        <i class="fa-solid fa-chevron-down text-[9px]"></i>
+                                    </button>
+                                </div>
                                 <input type="text" value="${escapeAttr(task.title)}" 
                                     onchange="updateTempTask(${catIdx}, ${taskIdx}, 'title', this.value)"
                                     placeholder="任務名稱"
-                                    class="flex-1 text-sm font-medium bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-amber-500/40">
+                                    class="flex-1 min-w-0 text-sm font-medium bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-amber-500/40">
                                 <div class="flex items-center gap-1 shrink-0">
                                     <input type="number" min="1" value="${task.points}"
                                         onchange="updateTempTask(${catIdx}, ${taskIdx}, 'points', parseInt(this.value, 10) || 0)"
-                                        class="w-16 text-sm font-bold text-center bg-white border border-stone-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-amber-500/40">
+                                        class="w-14 sm:w-16 text-sm font-bold text-center bg-white border border-stone-300 rounded-lg px-1.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-amber-500/40">
                                     <span class="text-xs text-stone-500">pts</span>
                                 </div>
-                                <button onclick="deleteTempTask(${catIdx}, ${taskIdx})" class="text-stone-400 hover:text-red-500 p-1.5 transition" title="刪除此項目">
+                                <button onclick="deleteTempTask(${catIdx}, ${taskIdx})" class="text-stone-400 hover:text-red-500 p-1.5 transition shrink-0" title="刪除此項目">
                                     <i class="fa-regular fa-trash-can"></i>
                                 </button>
                             </div>
@@ -676,6 +667,16 @@
 
         function deleteTempTask(catIdx, taskIdx) {
             tempEditCategories[catIdx].tasks.splice(taskIdx, 1);
+            renderEditTasksForm();
+        }
+
+        function moveTempTask(catIdx, taskIdx, direction) {
+            const tasks = tempEditCategories[catIdx].tasks;
+            const targetIdx = taskIdx + direction;
+            if (targetIdx < 0 || targetIdx >= tasks.length) return;
+            const temp = tasks[taskIdx];
+            tasks[taskIdx] = tasks[targetIdx];
+            tasks[targetIdx] = temp;
             renderEditTasksForm();
         }
 
@@ -965,7 +966,7 @@
                 });
 
                 const addedMoney = points * appState.pointValue;
-                showToast(`太棒了！獲得 ${points} 點（香水基金 +NT$ ${addedMoney}）`, 'fa-sparkles', 'text-amber-300');
+                showToast(`太棒了！獲得 ${points} 點（+NT$ ${addedMoney}）`, 'fa-sparkles', 'text-amber-300');
             } else {
                 appState.todayCompleted.splice(index, 1);
                 appState.totalPoints = Math.max(0, appState.totalPoints - points);
